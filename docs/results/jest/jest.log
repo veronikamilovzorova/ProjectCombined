@@ -1,0 +1,30 @@
+
+> kvaliteedijalg-tests@0.1.0 test
+> jest --runInBand
+
+watchman warning:  Recrawled this watch 1 time, most recently because:
+MustScanSubDirs UserDroppedTo resolve, please review the information on
+https://facebook.github.io/watchman/docs/troubleshooting.html#recrawl
+To clear this warning, run:
+`watchman watch-del '/Users/veronika/testing_project_combined' ; watchman watch-project '/Users/veronika/testing_project_combined'`
+
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+PASS __tests__/ab.test.js
+  A/B loogika
+    ✓ valiVariant tagastab olemasoleva variandi
+    ✓ valiVariant kasutab juhuarvu deterministlikult
+    ✓ vahetaVariant annab teise variandi
+    ✓ looLayoutHTML sisaldab variandi märksõnu (1 ms)
+    ✓ looSyndmuseKeha lisab metaandmed
+    Variandi salvestamine ja taastamine (localStorage mockimine)
+      ✓ salvestaVariant salvestab variandi localStorage'i (1 ms)
+      ✓ taastaVariant taastab variandi localStorage'ist
+      ✓ taastaVariant tagastab null, kui localStorage on tühi (1 ms)
+      ✓ salvestaVariant ei tee midagi, kui localStorage pole saadaval
+      ✓ taastaVariant tagastab null, kui localStorage pole saadaval
+
+Test Suites: 1 passed, 1 total
+Tests:       10 passed, 10 total
+Snapshots:   0 total
+Time:        0.252 s, estimated 1 s
+Ran all test suites.

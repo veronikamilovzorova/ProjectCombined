@@ -1,0 +1,44 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.7, pytest-8.3.2, pluggy-1.6.0 -- /Users/veronika/testing_project_combined/backend/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /Users/veronika/testing_project_combined
+plugins: anyio-4.12.1, cov-5.0.0
+collecting ... collected 7 items
+
+tests-python/test_api.py::test_status_endpoint_annab_aktiivse_oleku PASSED [ 14%]
+tests-python/test_api.py::test_hanki_andmed_tostab_vea PASSED            [ 28%]
+tests-python/test_api.py::test_koond_endpoint_tagastab_pealkirja PASSED  [ 42%]
+tests-python/test_api.py::test_koond_endpoint_tagastab_oige_skeemi PASSED [ 57%]
+tests-python/test_api.py::test_koond_endpoint_paiskiri_on_iso PASSED     [ 71%]
+tests-python/test_api.py::test_koond_endpoint_vigastab_allikaid PASSED   [ 85%]
+tests-python/test_api.py::test_koond_endpoint_logib_korrektselt FAILED   [100%]
+
+=================================== FAILURES ===================================
+____________________ test_koond_endpoint_logib_korrektselt _____________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x109c79d50>
+caplog = <_pytest.logging.LogCaptureFixture object at 0x109c8d7f0>
+
+    def test_koond_endpoint_logib_korrektselt(
+        monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture
+    ) -> None:
+        # Test successful logging
+        def _edu_get(url: str, *_args: Any, **_kwargs: Any) -> MockResponse:
+            return MockResponse({"id": 1, "title": "X", "body": "Y"})
+    
+        monkeypatch.setattr("requests.get", _edu_get)
+        with caplog.at_level(20, logger="kvaliteedijalg.backend"): # INFO level
+            client.get("/api/koond")
+            assert "Pärin välise API" in caplog.text
+>           assert JSONPLACEHOLDER_URL in caplog.text
+E           AssertionError: assert 'https://jsonplaceholder.typicode.com/posts/1' in 'INFO     kvaliteedijalg.backend:main.py:31 Pärin välise API\nINFO     kvaliteedijalg.backend:main.py:31 Pärin välise API\nINFO     kvaliteedijalg.backend:main.py:59 Koondan API vastuseid\n'
+E            +  where 'INFO     kvaliteedijalg.backend:main.py:31 Pärin välise API\nINFO     kvaliteedijalg.backend:main.py:31 Pärin välise API\nINFO     kvaliteedijalg.backend:main.py:59 Koondan API vastuseid\n' = <_pytest.logging.LogCaptureFixture object at 0x109c8d7f0>.text
+
+tests-python/test_api.py:142: AssertionError
+------------------------------ Captured log call -------------------------------
+INFO     kvaliteedijalg.backend:main.py:31 Pärin välise API
+INFO     kvaliteedijalg.backend:main.py:31 Pärin välise API
+INFO     kvaliteedijalg.backend:main.py:59 Koondan API vastuseid
+=========================== short test summary info ============================
+FAILED tests-python/test_api.py::test_koond_endpoint_logib_korrektselt - Asse...
+========================= 1 failed, 6 passed in 0.18s ==========================
